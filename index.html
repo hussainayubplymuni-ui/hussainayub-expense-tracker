@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- top bar with links to each section of the single page -->
+  <header class="topbar">
+    <h1 class="logo">Expense Tracker</h1>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#add">Add Expense</a>
+      <a href="#expenses">Expenses</a>
+      <a href="#budget">Budget</a>
+      <a href="#reports">Reports</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- dashboard: quick summary of this month -->
+    <section id="dashboard" class="section">
+      <h2>December Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <p class="card-label">Total spent</p>
+          <p class="card-value">Rs 18,450</p>
+        </div>
+        <div class="card">
+          <p class="card-label">Monthly budget</p>
+          <p class="card-value">Rs 25,000</p>
+        </div>
+        <div class="card">
+          <p class="card-label">Remaining</p>
+          <p class="card-value good">Rs 6,550</p>
+        </div>
+      </div>
+      <div class="alert">You have used 74% of your budget this month.</div>
+    </section>
+
+    <!-- form to add a new expense -->
+    <section id="add" class="section">
+      <h2>Add Expense</h2>
+      <form class="form">
+        <label>Amount (Rs)
+          <input type="number" placeholder="e.g. 500">
+        </label>
+        <label>Category
+          <select>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Bills</option>
+            <option>Shopping</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Date
+          <input type="date" value="2026-12-17">
+        </label>
+        <label>Note
+          <input type="text" placeholder="e.g. Lunch with friends">
+        </label>
+        <button type="button" class="btn">Add Expense</button>
+      </form>
+    </section>
+
+    <!-- list of expenses with filters -->
+    <section id="expenses" class="section">
+      <h2>My Expenses</h2>
+      <div class="filters">
+        <select>
+          <option>All categories</option>
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Bills</option>
+          <option>Shopping</option>
+        </select>
+        <input type="month" value="2026-12">
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>17 Dec</td><td><span class="tag food">Food</span></td><td>Lunch at university</td><td>Rs 650</td><td><button class="delete">Delete</button></td></tr>
+          <tr><td>15 Dec</td><td><span class="tag transport">Transport</span></td><td>Bus pass</td><td>Rs 1,200</td><td><button class="delete">Delete</button></td></tr>
+          <tr><td>12 Dec</td><td><span class="tag bills">Bills</span></td><td>Mobile package</td><td>Rs 1,500</td><td><button class="delete">Delete</button></td></tr>
+          <tr><td>10 Dec</td><td><span class="tag shopping">Shopping</span></td><td>Notebooks and pens</td><td>Rs 850</td><td><button class="delete">Delete</button></td></tr>
+          <tr><td>05 Dec</td><td><span class="tag bills">Bills</span></td><td>Internet</td><td>Rs 3,000</td><td><button class="delete">Delete</button></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- set the monthly budget -->
+    <section id="budget" class="section">
+      <h2>Monthly Budget</h2>
+      <form class="form inline">
+        <label>Budget for this month (Rs)
+          <input type="number" value="25000">
+        </label>
+        <button type="button" class="btn">Save Budget</button>
+      </form>
+      <div class="progress"><div class="progress-bar" style="width: 74%;"></div></div>
+      <p class="muted">Rs 18,450 of Rs 25,000 used</p>
+    </section>
+
+    <!-- spending by category -->
+    <section id="reports" class="section">
+      <h2>Spending by Category</h2>
+      <div class="bars">
+        <div class="bar-row"><span>Food</span><div class="bar"><div class="fill food" style="width: 85%;"></div></div><span>Rs 6,200</span></div>
+        <div class="bar-row"><span>Bills</span><div class="bar"><div class="fill bills" style="width: 62%;"></div></div><span>Rs 4,500</span></div>
+        <div class="bar-row"><span>Transport</span><div class="bar"><div class="fill transport" style="width: 45%;"></div></div><span>Rs 3,300</span></div>
+        <div class="bar-row"><span>Shopping</span><div class="bar"><div class="fill shopping" style="width: 38%;"></div></div><span>Rs 2,750</span></div>
+        <div class="bar-row"><span>Other</span><div class="bar"><div class="fill other" style="width: 23%;"></div></div><span>Rs 1,700</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">Personal Expense Tracker prototype · Hussain Ayub</footer>
+
+</body>
+</html>
